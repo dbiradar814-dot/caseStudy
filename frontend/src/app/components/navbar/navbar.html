@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <a class="brand" routerLink="/products">🛒 EShoppingZone</a>
+  <div class="nav-links">
+
+    <!-- not logged in: show login and register only when NOT on auth pages -->
+    <ng-container *ngIf="!auth.isLoggedIn && !isAuthPage">
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    </ng-container>
+
+    <!-- logged in user -->
+    <ng-container *ngIf="auth.isLoggedIn && !auth.isAdmin">
+      <a routerLink="/cart" routerLinkActive="active">Cart</a>
+      <a routerLink="/orders" routerLinkActive="active">Orders</a>
+      <a routerLink="/wallet" routerLinkActive="active">Wallet</a>
+      <a routerLink="/profile" routerLinkActive="active">Profile</a>
+    </ng-container>
+
+    <!-- admin -->
+    <ng-container *ngIf="auth.isAdmin">
+      <a routerLink="/admin" routerLinkActive="active">Admin</a>
+      <a routerLink="/products" routerLinkActive="active">Products</a>
+      <a routerLink="/profile" routerLinkActive="active">Profile</a>
+    </ng-container>
+
+  </div>
+</nav>

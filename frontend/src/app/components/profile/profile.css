@@ -1,0 +1,78 @@
+.profile-page { padding: 1.5rem 2rem; max-width: 760px; margin: 0 auto; }
+h2 { color: #1e293b; margin-bottom: 1.5rem; font-size: 1.6rem; font-weight: 700; }
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.card-header h3 { margin: 0; color: #1e293b; font-size: 1.05rem; font-weight: 600; }
+
+.role-badge { padding: 0.3rem 0.9rem; border-radius: 20px; font-size: 0.78rem; font-weight: 600; background: #f1f5f9; color: #475569; }
+.role-badge.admin { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; }
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.info-item { display: flex; flex-direction: column; gap: 4px; padding: 0.85rem 1rem; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; }
+.info-label { font-size: 0.75rem; color: #94a3b8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.info-value { font-size: 0.95rem; color: #1e293b; font-weight: 500; }
+
+.btn-toggle {
+  background: linear-gradient(135deg, #e0e7ff, #ede9fe);
+  color: #4f46e5;
+  border: none;
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.btn-toggle:hover { background: linear-gradient(135deg, #c7d2fe, #ddd6fe); }
+
+.password-form, .address-form {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-top: 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 0.9rem; }
+.form-group label { font-size: 0.83rem; font-weight: 500; color: #475569; }
+.form-group input { padding: 0.6rem 0.85rem; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 0.9rem; background: #fff; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+.form-group.full { grid-column: 1/-1; }
+
+.form-actions { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+.btn-save { padding: 0.6rem 1.25rem; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; box-shadow: 0 4px 12px rgba(79,70,229,0.25); }
+.btn-save:hover { transform: translateY(-1px); }
+.btn-cancel { padding: 0.6rem 1.25rem; background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; border-radius: 8px; font-weight: 500; font-size: 0.9rem; }
+
+.address-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem; }
+.address-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.1rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  transition: border-color 0.15s;
+}
+.address-card:hover { border-color: #c7d2fe; background: #fafbff; }
+.address-text { display: flex; flex-direction: column; gap: 3px; color: #475569; font-size: 0.9rem; }
+.address-text span:first-child { font-weight: 500; color: #1e293b; }
+
+.btn-delete-address { background: #fef2f2; color: #ef4444; border: 1px solid #fecaca; padding: 0.4rem 0.85rem; border-radius: 6px; font-size: 0.83rem; font-weight: 500; white-space: nowrap; }
+.btn-delete-address:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
+
+.muted { color: #94a3b8; font-size: 0.88rem; margin-top: 0.25rem; }
+.logout-row { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #f1f5f9; }
+.btn-logout { width: 100%; padding: 0.85rem; background: #fef2f2; color: #ef4444; border: 1.5px solid #fecaca; border-radius: 8px; font-weight: 600; font-size: 0.95rem; text-align: center; }
+.btn-logout:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
+.alert.success { background: #f0fdf4; color: #16a34a; padding: 0.85rem 1rem; border-radius: 10px; margin-bottom: 1rem; border: 1px solid #bbf7d0; font-weight: 500; }
+.alert.error { background: #fef2f2; color: #dc2626; padding: 0.85rem 1rem; border-radius: 10px; margin-bottom: 1rem; border: 1px solid #fecaca; font-weight: 500; }
+.loading { text-align: center; padding: 3rem; color: #64748b; }

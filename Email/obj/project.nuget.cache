@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "dgSpecHash": "hcQ2ELXykRY=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\datdatta\\Documents\\EShoppingCaseStudy_Duplicate\\email\\Email.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\datdatta\\.nuget\\packages\\bouncycastle.cryptography\\2.6.2\\bouncycastle.cryptography.2.6.2.nupkg.sha512",
+    "C:\\Users\\datdatta\\.nuget\\packages\\mailkit\\4.15.1\\mailkit.4.15.1.nupkg.sha512",
+    "C:\\Users\\datdatta\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.4\\microsoft.aspnetcore.openapi.10.0.4.nupkg.sha512",
+    "C:\\Users\\datdatta\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512",
+    "C:\\Users\\datdatta\\.nuget\\packages\\mimekit\\4.15.1\\mimekit.4.15.1.nupkg.sha512",
+    "C:\\Users\\datdatta\\.nuget\\packages\\system.security.cryptography.pkcs\\10.0.0\\system.security.cryptography.pkcs.10.0.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json.",
+      "projectPath": "C:\\Users\\datdatta\\Documents\\EShoppingCaseStudy_Duplicate\\email\\Email.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\datdatta\\Documents\\EShoppingCaseStudy_Duplicate\\email\\Email.csproj",
+      "targetGraphs": []
+    }
+  ]
+}

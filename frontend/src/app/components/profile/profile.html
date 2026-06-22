@@ -1,0 +1,122 @@
+<div class="profile-page">
+  <h2>My Profile</h2>
+  <div *ngIf="message" class="alert success">{{ message }}</div>
+  <div *ngIf="error" class="alert error">{{ error }}</div>
+  <div *ngIf="loading" class="loading">Loading profile...</div>
+
+  <ng-container *ngIf="!loading && user">
+
+    <!-- User Info Card -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Account Info</h3>
+        <span class="role-badge" [class.admin]="user.roleName === 'Admin'">{{ user.roleName }}</span>
+      </div>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Username</span>
+          <span class="info-value">{{ user.username }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Email</span>
+          <span class="info-value">{{ user.email }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Phone</span>
+          <span class="info-value">{{ user.phone || '—' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">User ID</span>
+          <span class="info-value">#{{ user.id }}</span>
+        </div>
+      </div>
+      <div class="logout-row">
+        <button class="btn-logout" (click)="logout()">🚪 Logout</button>
+      </div>
+    </div>
+
+    <!-- Change Password -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Password</h3>
+        <button class="btn-toggle" (click)="showPasswordForm = !showPasswordForm">
+          {{ showPasswordForm ? 'Cancel' : 'Change Password' }}
+        </button>
+      </div>
+
+      <div class="password-form" *ngIf="showPasswordForm">
+        <div class="form-group">
+          <label>Current Password</label>
+          <input type="password" [(ngModel)]="oldPassword" placeholder="Enter current password" />
+        </div>
+        <div class="form-group">
+          <label>New Password</label>
+          <input type="password" [(ngModel)]="newPassword" placeholder="Min 6 characters" />
+        </div>
+        <div class="form-group">
+          <label>Confirm New Password</label>
+          <input type="password" [(ngModel)]="confirmPassword" placeholder="Repeat new password" />
+        </div>
+        <div class="form-actions">
+          <button class="btn-save" (click)="changePassword()">Update Password</button>
+          <button class="btn-cancel" (click)="cancelPasswordChange()">Cancel</button>
+        </div>
+      </div>
+
+      <p *ngIf="!showPasswordForm" class="muted">Click "Change Password" to update your password.</p>
+    </div>
+
+    <!-- Addresses -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Saved Addresses</h3>
+        <button class="btn-toggle" (click)="showAddressForm = !showAddressForm">
+          {{ showAddressForm ? 'Cancel' : '+ Add Address' }}
+        </button>
+      </div>
+
+      <!-- Add Address Form -->
+      <div class="address-form" *ngIf="showAddressForm">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Street</label>
+            <input type="text" [(ngModel)]="newAddress.street" placeholder="Street" />
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" [(ngModel)]="newAddress.city" placeholder="City" />
+          </div>
+          <div class="form-group">
+            <label>State</label>
+            <input type="text" [(ngModel)]="newAddress.state" placeholder="State" />
+          </div>
+          <div class="form-group">
+            <label>Country</label>
+            <input type="text" [(ngModel)]="newAddress.country" placeholder="Country" />
+          </div>
+          <div class="form-group">
+            <label>Pincode</label>
+            <input type="text" [(ngModel)]="newAddress.pincode" placeholder="6-digit pincode" maxlength="6" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-save" (click)="addAddress()">Save Address</button>
+          <button class="btn-cancel" (click)="cancelAddAddress()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Address List -->
+      <div *ngIf="!user.addresses || user.addresses.length === 0" class="muted">No saved addresses yet.</div>
+      <div class="address-list" *ngIf="user.addresses && user.addresses.length > 0">
+        <div class="address-card" *ngFor="let a of user.addresses">
+          <div class="address-text">
+            <span>{{ a.street }}, {{ a.city }}, {{ a.state }}</span>
+            <span>{{ a.country }} - {{ a.pincode }}</span>
+          </div>
+          <button class="btn-delete-address" (click)="deleteAddress(a.addressId)">Delete</button>
+        </div>
+      </div>
+    </div>
+
+  </ng-container>
+</div>

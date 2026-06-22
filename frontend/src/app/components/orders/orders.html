@@ -1,0 +1,37 @@
+<div class="orders-page">
+  <h2>My Orders</h2>
+  <div *ngIf="loading" class="loading">Loading orders...</div>
+
+  <ng-container *ngIf="!loading">
+    <div *ngIf="orders.length === 0" class="empty">No orders yet. <a routerLink="/products">Start shopping</a></div>
+
+    <div class="order-list" *ngIf="orders.length > 0">
+      <div class="order-card" *ngFor="let order of orders">
+        <div class="order-header" (click)="toggle(order.id)">
+          <div>
+            <span class="order-id">Order #{{ order.id }}</span>
+            <span class="order-date">{{ order.createdAt | date:'mediumDate' }}</span>
+          </div>
+          <div>
+            <span class="order-total">₹{{ getTotal(order) }}</span>
+            <span class="toggle-icon">{{ expandedOrderId === order.id ? '▲' : '▼' }}</span>
+          </div>
+        </div>
+        <div class="order-details" *ngIf="expandedOrderId === order.id">
+          <p><strong>Delivery:</strong> {{ order.deliveryAddress }}</p>
+          <table class="items-table">
+            <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr></thead>
+            <tbody>
+              <tr *ngFor="let item of order.items">
+                <td>{{ item.productName }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.price }}</td>
+                <td>₹{{ item.price * item.quantity }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

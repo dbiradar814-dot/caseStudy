@@ -1,0 +1,90 @@
+<div class="cart-page">
+  <h2>My Cart</h2>
+  <div *ngIf="message" class="alert success">{{ message }}</div>
+  <div *ngIf="error" class="alert error">{{ error }}</div>
+  <div *ngIf="loading" class="loading">Loading cart...</div>
+
+  <ng-container *ngIf="!loading">
+    <div *ngIf="items.length === 0" class="empty">Your cart is empty. <a routerLink="/products">Shop now</a></div>
+
+    <div *ngIf="items.length > 0">
+      <table class="cart-table">
+        <thead>
+          <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of items">
+            <td>{{ item.productName }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.price * item.quantity }}</td>
+            <td class="action-btns">
+              <button class="btn-remove" (click)="remove(item.itemId)">Remove</button>
+              <button class="btn-buy-now" (click)="buyNowItem(item)">Buy Now</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cart-footer">
+        <div class="total">Total: <strong>₹{{ total }}</strong></div>
+        <button class="btn-clear" (click)="clear()">Clear Cart</button>
+      </div>
+
+      <div class="checkout-section">
+        <div class="section-header">
+          <h3>Delivery Address</h3>
+          <button class="btn-add-address" (click)="showAddressForm = !showAddressForm">
+            {{ showAddressForm ? 'Cancel' : '+ Add New Address' }}
+          </button>
+        </div>
+
+        <!-- Add Address Form -->
+        <div class="address-form" *ngIf="showAddressForm">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Street</label>
+              <input type="text" [(ngModel)]="newAddress.street" placeholder="Street" />
+            </div>
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" [(ngModel)]="newAddress.city" placeholder="City" />
+            </div>
+            <div class="form-group">
+              <label>State</label>
+              <input type="text" [(ngModel)]="newAddress.state" placeholder="State" />
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <input type="text" [(ngModel)]="newAddress.country" placeholder="Country" />
+            </div>
+            <div class="form-group">
+              <label>Pincode</label>
+              <input type="text" [(ngModel)]="newAddress.pincode" placeholder="6-digit pincode" maxlength="6" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-save-address" (click)="addAddress()">Save Address</button>
+            <button class="btn-cancel-address" (click)="cancelAddAddress()">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Address List -->
+        <div *ngIf="addresses.length === 0 && !showAddressForm" class="empty-address">
+          No saved addresses. Click "+ Add New Address" to add one.
+        </div>
+
+        <div class="address-list" *ngIf="addresses.length > 0">
+          <label *ngFor="let a of addresses" class="address-option" [class.selected]="selectedAddressId === a.addressId">
+            <input type="radio" [value]="a.addressId" [(ngModel)]="selectedAddressId" name="address" />
+            <span>{{ a.street }}, {{ a.city }}, {{ a.state }}, {{ a.country }} - {{ a.pincode }}</span>
+          </label>
+        </div>
+
+        <button class="btn-order" (click)="placeOrder()" [disabled]="ordering || !selectedAddressId">
+          {{ ordering ? 'Placing Order...' : 'Place Order' }}
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</div>

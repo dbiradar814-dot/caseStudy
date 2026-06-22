@@ -1,0 +1,71 @@
+.wallet-page { padding: 1.5rem 2rem; max-width: 720px; margin: 0 auto; }
+h2 { color: #1e293b; margin-bottom: 1.5rem; font-size: 1.6rem; font-weight: 700; }
+h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.05rem; font-weight: 600; }
+
+.balance-card {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #6d28d9 100%);
+  color: #fff;
+  padding: 2.5rem;
+  border-radius: 20px;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 8px 30px rgba(79,70,229,0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.balance-card::before {
+  content: '';
+  position: absolute;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+  top: -60px; right: -40px;
+}
+
+.label { display: block; font-size: 0.9rem; opacity: 0.8; margin-bottom: 0.5rem; font-weight: 500; letter-spacing: 0.5px; }
+.balance { font-size: 3rem; font-weight: 800; letter-spacing: -1px; }
+
+.credit-section, .transactions-section {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+
+.credit-row { display: flex; gap: 0.75rem; }
+.credit-row input {
+  flex: 1;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #f8fafc;
+}
+.credit-row button {
+  padding: 0.7rem 1.5rem;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(16,185,129,0.3);
+}
+.credit-row button:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(16,185,129,0.4); }
+
+.tx-table { width: 100%; border-collapse: collapse; }
+.tx-table th { padding: 0.65rem 0.85rem; text-align: left; color: #64748b; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid #e2e8f0; }
+.tx-table td { padding: 0.85rem; font-size: 0.9rem; border-bottom: 1px solid #f1f5f9; }
+.tx-table tr:last-child td { border-bottom: none; }
+
+tr.credit td:first-child { color: #10b981; font-weight: 700; }
+tr.credit td:first-child::before { content: '↑ '; }
+tr.debit td:first-child { color: #ef4444; font-weight: 700; }
+tr.debit td:first-child::before { content: '↓ '; }
+
+.alert.success { background: #f0fdf4; color: #16a34a; padding: 0.85rem 1rem; border-radius: 10px; margin-bottom: 1rem; border: 1px solid #bbf7d0; font-weight: 500; }
+.alert.error { background: #fef2f2; color: #dc2626; padding: 0.85rem 1rem; border-radius: 10px; margin-bottom: 1rem; border: 1px solid #fecaca; font-weight: 500; }
+.empty { text-align: center; padding: 2rem; color: #94a3b8; }

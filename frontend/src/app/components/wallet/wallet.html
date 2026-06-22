@@ -1,0 +1,33 @@
+<div class="wallet-page">
+  <h2>My Wallet</h2>
+  <div *ngIf="message" class="alert success">{{ message }}</div>
+  <div *ngIf="error" class="alert error">{{ error }}</div>
+
+  <div class="balance-card">
+    <span class="label">Available Balance</span>
+    <span class="balance">₹{{ balance ?? 0 }}</span>
+  </div>
+
+  <div class="credit-section">
+    <h3>Add Money</h3>
+    <div class="credit-row">
+      <input type="number" [(ngModel)]="creditAmount" placeholder="Enter amount" min="1" />
+      <button (click)="addMoney()">Add Money</button>
+    </div>
+  </div>
+
+  <div class="transactions-section">
+    <h3>Transaction History</h3>
+    <div *ngIf="transactions.length === 0" class="empty">No transactions yet.</div>
+    <table class="tx-table" *ngIf="transactions.length > 0">
+      <thead><tr><th>Type</th><th>Amount</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let t of transactions" [class.credit]="t.type === 'Credit'" [class.debit]="t.type === 'Debit'">
+          <td>{{ t.type }}</td>
+          <td>₹{{ t.amount }}</td>
+          <td>{{ t.occurredAtUtc | date:'medium' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

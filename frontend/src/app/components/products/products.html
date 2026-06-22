@@ -1,0 +1,116 @@
+<div class="products-page">
+
+  <div class="filters">
+    <input type="text" [(ngModel)]="searchQuery" (ngModelChange)="applyFilters()" placeholder="🔍 Search products..." />
+    <select [(ngModel)]="selectedCategory" (ngModelChange)="applyFilters()">
+      <option value="">All Categories</option>
+      <option *ngFor="let c of categories" [value]="c.id">{{ c.name }}</option>
+    </select>
+    <input type="number" [(ngModel)]="minPrice" (ngModelChange)="applyFilters()" placeholder="Min ₹" />
+    <input type="number" [(ngModel)]="maxPrice" (ngModelChange)="applyFilters()" placeholder="Max ₹" />
+    <button (click)="clearFilters()" class="btn-clear">Clear</button>
+  </div>
+
+  <div *ngIf="message" class="toast">{{ message }}</div>
+
+  <!-- Loading skeletons -->
+  <div class="product-grid" *ngIf="loading">
+    <div class="product-card skeleton" *ngFor="let i of [1,2,3,4,5,6]">
+      <div class="sk-title"></div>
+      <div class="sk-badge"></div>
+      <div class="sk-desc"></div>
+      <div class="sk-desc short"></div>
+      <div class="sk-price"></div>
+    </div>
+  </div>
+
+  <!-- Error state -->
+  <div class="error-state" *ngIf="!loading && loadError">
+    <p>⚠️ Could not load products. Make sure the backend services are running.</p>
+    <button class="btn-retry" (click)="retry()">Retry</button>
+  </div>
+
+  <!-- Products grid -->
+  <div class="product-grid" *ngIf="!loading && !loadError">
+
+    <!-- NOT logged in: show full info, no buttons -->
+    <ng-container *ngIf="!auth.isLoggedIn">
+      <div class="product-card" *ngFor="let p of filtered">
+        <div class="product-info">
+          <h3>{{ p.name }}</h3>
+          <span class="category-badge">{{ getCategoryName(p.categoryId) }}</span>
+          <p class="description">{{ p.description }}</p>
+          <div class="price-row">
+            <span class="price">₹{{ p.price }}</span>
+            <span class="stock" [class.low]="p.stock < 5">
+              {{ p.stock === 0 ? 'Out of Stock' : 'Stock: ' + p.stock }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Logged in: clickable cards -->
+    <ng-container *ngIf="auth.isLoggedIn">
+      <div class="product-card clickable" *ngFor="let p of filtered" (click)="openProduct(p)">
+        <div class="product-info">
+          <h3>{{ p.name }}</h3>
+          <span class="category-badge">{{ getCategoryName(p.categoryId) }}</span>
+          <p class="description">{{ p.description }}</p>
+          <div class="price-row">
+            <span class="price">₹{{ p.price }}</span>
+            <span class="stock" [class.low]="p.stock < 5">
+              {{ p.stock === 0 ? 'Out of Stock' : 'Stock: ' + p.stock }}
+            </span>
+          </div>
+        </div>
+        <p class="click-hint" *ngIf="!auth.isAdmin">Click to view details</p>
+      </div>
+    </ng-container>
+
+    <div *ngIf="filtered.length === 0" class="empty">No products found.</div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay" *ngIf="selectedProduct" (click)="closeProduct()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeProduct()">✕</button>
+      <div class="modal-body">
+        <span class="category-badge">{{ getCategoryName(selectedProduct.categoryId) }}</span>
+        <h2>{{ selectedProduct.name }}</h2>
+        <p class="modal-desc">{{ selectedProduct.description }}</p>
+        <div class="modal-meta">
+          <span class="modal-price">₹{{ selectedProduct.price }}</span>
+          <span class="stock" [class.low]="selectedProduct.stock < 5">
+            {{ selectedProduct.stock === 0 ? 'Out of Stock' : 'In Stock: ' + selectedProduct.stock }}
+          </span>
+        </div>
+        <div class="modal-actions" *ngIf="selectedProduct.stock > 0">
+          <div class="qty-row">
+            <label>Quantity</label>
+            <div class="qty-control">
+              <button (click)="decreaseQty()">−</button>
+              <input type="number" [(ngModel)]="selectedQty" min="1" [max]="selectedProduct.stock" />
+              <button (click)="increaseQty(selectedProduct.stock)">+</button>
+            </div>
+            <span class="qty-error" *ngIf="qtyError">{{ qtyError }}</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn-add-cart"
+              (click)="addToCart(selectedProduct)"
+              [disabled]="addingToCart.has(selectedProduct.id)">
+              {{ addingToCart.has(selectedProduct.id) ? 'Adding...' : '🛒 Add to Cart' }}
+            </button>
+            <button class="btn-buy-now"
+              (click)="buyNow(selectedProduct)"
+              [disabled]="addingToCart.has(selectedProduct.id)">
+              ⚡ Buy Now
+            </button>
+          </div>
+        </div>
+        <p *ngIf="selectedProduct.stock === 0" class="out-of-stock-msg">This product is currently out of stock.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
